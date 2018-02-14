@@ -168,7 +168,7 @@ stem:[m_S]:: is the mass, in grams, of the test sample.
 
 === Figures
 
-Like formulae, figures can be followed by a definition list for the variables used in the figure; the definition list is preceded by `*Key*`. For example:
+Like formulae, figures can be followed by a definition list for the variables used in the figure; the definition list is preceded by `+*Key*+`. For example:
 
 [source,asciidoc]
 --
@@ -186,3 +186,9 @@ P:: point of the curve corresponding to a cooking time of stem:[t_90]
 
 NOTE: These results are based on a study carried out on three different types of kernel.
 --
+
+=== Tables
+
+Asciidoc tables are quite powerful for a non-XML markup language, but we have had to add the option of multiple header rows (attribute `headerrows=n`), to deal with the complexity of ISO tables with labels, variables, and units lining up in the header.
+
+Asciidoc allows table cells to have footnotes (which the gem renders inside the table), and notes following the table (which the gem moves inside the table footer.) Table 1 in the Rice document illustrates a large range of table formatting options.
