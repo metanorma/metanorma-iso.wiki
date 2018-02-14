@@ -39,7 +39,7 @@ The Rice document contains some additional fields that are not essential to ISO 
 
 == Document sections
 
-Sections are marked off in Asciidoc with titles prefixed by double hyphens, `==`. The gem depends on the titles given to identify the different kinds of sections in the document. As a result, you cannot choose to modify the titles of sections; the `Introduction`, `Scope`, `Normative References`, `Terms and Definitions`, `Symbols and Abbreviations`, and `Bibliography` need to be titled as such.
+Sections are marked off in Asciidoc with titles prefixed by double equal signs, `==`. The gem depends on the titles given to identify the different kinds of sections in the document. As a result, you cannot choose to modify the titles of sections; the `Introduction`, `Scope`, `Normative References`, `Terms and Definitions`, `Symbols and Abbreviations`, and `Bibliography` need to be titled as such.
 
 The Foreword of an ISO standard is detected as any text between the document header and the first section header (the document preamble). The Rice document gives the `.Foreword` title to the preamble, but the gem will supply the "Foreword" title regardless of what title is present.
 
@@ -47,7 +47,7 @@ In the Rice document, Asciidoctor section numbering is disabled for the Foreword
 
 The Normative References and the Bibliography must be preceded by the style attribute `[bibliography]`, so that the references they contain may be recognised as such. Similarly, all annexes must be preceded by the style attribute `[appendix]`, in order to be recognised correctly. For ISO standards, annexes are treated as informative by default; if they are normative, they must additionally be tagged with a subtype of "normative" (so `[appendix,subtype=normative]`).
 
-=== Bibliographies.
+=== Bibliographies
 
 All bibliographic entries must be given as unordered lists. For ISO and related standards, the entry must be preceded by a bibliographic anchor, in triple brackets: this consists of an internal identifier (used in citations), followed by the ISO identifier for the reference. For example:
 
@@ -96,3 +96,44 @@ Non-ISO documents are both displayed and cited with reference numbers in bracket
 --
 
 Currently the gem only supports formatted citations, which are given as such in the Asciidoc source. In the future, we expect to integrate the documents with http://www.bibtex.org[BibTex] databases, through the https://github.com/riboseinc/asciidoctor-bibliography[asciidoctor-bibliography] gem.
+
+=== Terms and Definitions
+
+Terms and Definitions sections follow a strict grammar, which is reflected in their Asciidoc markup:
+
+* The term is given as a subheading at the appropriate level (three equal signs, unless there are subsections in the Terms and Definition section). The term may be crossreferenced from other terms, in which case it should have an anchor.
+* The term is optionally followed by alternative terms, which must be marked up in an `[alt]#...#` macro; deprecated terms, which must be marked up in a `[deprecated]#...# macro; and a term domain, which must be marked up in a `[domain]#...#` macro.
+* The definition of the term is given in a separate paragraph.
+* The definition is optionally followed by examples (paragraphs with an `[example]` style attribute).
+* The definition is then optionally followed by notes (denoted with a `NOTE:` prefix).
+* The definition is then followed by a citation for the term, marked with a `[.source]` role attribute). 
+* The citation is a cross-reference to a normative reference, optionally followed by a section number, and then by a modification if applicable.
+
+For example,
+
+[source,asciidoc]
+--
+[[paddy]]
+=== paddy 
+[alt]#paddy rice#
+[alt]#rough rice#
+[deprecated]#cargo rice#
+[domain]#rice#
+
+rice retaining its husk after threshing
+
+[example]
+Foreign seeds, husks, bran, sand, dust.
+
+NOTE: The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking. 
+
+[.source]
+<<ISO7301>>, 3.2, The term "cargo rice" is shown as deprecated,
+and Note 1 to entry is not included here
+
+--
+
+=== Symbols and Abbreviations
+
+Symbols and Abbreviations sections are expected to be simple definition lists (http://asciidoctor.org/docs/user-manual/#labeled-list["labelled lists"] in Asciidoc nomenclature).
+
