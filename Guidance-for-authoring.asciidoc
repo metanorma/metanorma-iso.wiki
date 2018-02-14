@@ -47,3 +47,40 @@ In the Rice document, Asciidoctor section numbering is disabled for the Foreword
 
 The Normative References and the Bibliography must be preceded by the style attribute `[bibliography]`, so that the references they contain may be recognised as such. Similarly, all annexes must be preceded by the style attribute `[appendix]`, in order to be recognised correctly. For ISO standards, annexes are treated as informative by default; if they are normative, they must additionally be tagged with a subtype of "normative" (so `[appendix,subtype=normative]`).
 
+=== Bibliographies.
+
+All bibliographic entries must be given as unordered lists. For ISO and related standards, the entry must be preceded by a bibliographic anchor, in triple brackets: this consists of an internal identifier (used in citations), followed by the ISO identifier for the reference. For example:
+
+[source,asciidoc]
+--
+* [[[ricepotentialmilling,ISO 6646]]], _Rice -- Determination of the potential milling yield from paddy and from husked rice_
+* [[[ISOGuide73, ISO Guide 73:2009]]], _Risk management -- Vocabulary_
+--
+
+ISO 6646 is cited from elsewhere in the document through crossreferences to the `ricepotentialmilling` identifier; e.g. `<< ricepotentialmilling>>` (which will be rendered as `ISO 6646`), `<<ricepotentialmilling,section 5>>` (which will be rendered as `ISO 6646, Section 5`), `<<ricepotentialmilling,section 5: the foregoing discussion>>` (which will be tagged in the XML representation as Section 5 of ISO 6646, but will be displayed as `the foregoing discussion`.)
+
+If an ISO reference is in preparation, ISO/IEC DIR 2 dictates that details of the reference status be given as a footnote. In Asciidoc, this is done by giving the date as a double dash, and following the bibliographic anchor with a footnote macro:
+
+[source,asciidoc]
+--
+* [[[ISO16634,ISO 16634:--]]] footnote:[Under preparation. (Stage at the time of publication ISO/DIS 16634)], _Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs -- Determination of the total nitrogen content by combustion according to the Dumas principle and calculation of the crude protein content_
+--
+
+In informative references, ISO references are still given with the same format of bibliographic anchor, and they are cited by ISO document code -- although they are displayed with an incrementing reference number in brackets instead. So
+
+[source,asciidoc]
+--
+[bibliography]
+== Bibliography 
+
+* [[[ISO3696,ISO 3696]]], _Water for analytical laboratory use -- Specification and test methods_
+--
+
+is displayed as:
+
+[quote]
+____
+*Bibliography*
+
+[1] ISO 3696, _Water for analytical laboratory use -- Specification and test methods_
+____
