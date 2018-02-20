@@ -143,7 +143,11 @@ Symbols and Abbreviations sections are expected to be simple definition lists (h
 
 === Clauses
 
-Blank subclause headings can be given as `=== {blank}`. Inline subclause headings (e.g. for test methods) are indicated by preceding the heading with the `[%inline-header]` option attribute.
+Blank subclause headings can be given as `=== {blank}`. Inline subclause headings (e.g. for test methods) are indicated by preceding the heading with the `[%inline-header]` option attribute. Normative clauses are indicated with the attribute `[obligation=informative]`; they are normative by default.
+
+=== Annexes
+
+Normative clauses are indicated with the attribute `[obligation=informative]`; they are normative by default.
 
 == Text markup
 
