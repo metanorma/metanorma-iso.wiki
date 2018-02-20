@@ -103,6 +103,8 @@ Currently the gem only supports formatted citations, which are given as such in 
 
 === Terms and Definitions
 
+If the Terms and Definitions are partly or fully sourced from another standard, that document is named as a `[source=REFERENCE]` attribute to the section. If there are no terms and definitions defined in this standard, no terms should be included in the section body (it should be blank). The boilerplate at the start of the section is adjusted to reflect both possibilities; any paragraphs or lists in the Asciidoctor input (which can replicate the expected boilerplate) is stripped in the intermediate XML format.
+
 Terms and Definitions sections follow a strict grammar, which is reflected in their Asciidoc markup:
 
 * The term is given as a subheading at the appropriate level (three equal signs, unless there are subsections in the Terms and Definition section). The term may be crossreferenced from other terms, in which case it should have an anchor.
