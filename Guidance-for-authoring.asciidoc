@@ -103,7 +103,7 @@ In normative references, non-ISO documents must still be given a document code (
 [source,asciidoc]
 --
 * [[[RFC4291,IETC RFC 4193]]] _Unique Local IPc6 Unicast Addresses_, October 2005. http://www.ietf.org/rfc/rfc4291.txt
-* [[IANAMediaTypes,IANA Media Types Assignment]]], _IANA Media Types Assignment_, March 2017. http://www.iana.org/assignments/media-types/media-types.xthml
+* [[IANAMediaTypes,IANA Media Types Assignment]]], March 2017. http://www.iana.org/assignments/media-types/media-types.xthml
 --
 
 In informative references, non-ISO documents are both displayed and cited with reference numbers in brackets. Those numbers are given in the reference anchor instead of the ISO document code. ISO references appear before non-ISO references; the reference number is expected to be correct in context:
