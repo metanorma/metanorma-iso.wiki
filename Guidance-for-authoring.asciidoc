@@ -53,7 +53,13 @@ The Normative References and the Bibliography must be preceded by the style attr
 
 === Bibliographies
 
-All bibliographic entries must be given as unordered lists. For ISO and related standards, the entry must be preceded by a bibliographic anchor, in triple brackets: this consists of an internal identifier (used in citations), followed by the ISO identifier for the reference. For example:
+All bibliographic entries must be given as unordered lists. 
+
+Currently the gem only supports formatted citations, which are given as such in the Asciidoc source. In the future, we expect to integrate the documents with http://www.bibtex.org[BibTex] databases, through the https://github.com/riboseinc/asciidoctor-bibliography[asciidoctor-bibliography] gem.
+
+==== ISO References
+
+For ISO and related standards, the entry must be preceded by a bibliographic anchor, in triple brackets: this consists of an internal identifier (used in citations), followed by the ISO identifier for the reference. For example:
 
 [source,asciidoc]
 --
@@ -90,7 +96,17 @@ ____
 [1] ISO 3696, _Water for analytical laboratory use -- Specification and test methods_
 ____
 
-Non-ISO documents are both displayed and cited with reference numbers in brackets. Those numbers are given in the reference anchor instead of the ISO document code. ISO references appear before non-ISO references; the reference number is expected to be correct in context:
+==== Non-ISO References
+
+In normative references, non-ISO documents must still be given a document code (or title) in their bibliographic anchor:
+
+[source,asciidoc]
+--
+* [[[RFC4291,IETC RFC 4193]]] _Unique Local IPc6 Unicast Addresses_, October 2005. http://www.ietf.org/rfc/rfc4291.txt
+* [[IANAMediaTypes,IANA Media Types Assignment]]], _IANA Media Types Assignment_, March 2017. http://www.iana.org/assignments/media-types/media-types.xthml
+--
+
+In informative references, non-ISO documents are both displayed and cited with reference numbers in brackets. Those numbers are given in the reference anchor instead of the ISO document code. ISO references appear before non-ISO references; the reference number is expected to be correct in context:
 
 [source,asciidoc]
 --
@@ -99,7 +115,6 @@ Non-ISO documents are both displayed and cited with reference numbers in bracket
 * [[[ref10,10]]] [smallcap]#Standard No I.C.C 167#. _Determination of the protein content in cereal and cereal products for food and animal feeding stuffs according to the Dumas combustion method_ (see http://www.icc.or.at)
 --
 
-Currently the gem only supports formatted citations, which are given as such in the Asciidoc source. In the future, we expect to integrate the documents with http://www.bibtex.org[BibTex] databases, through the https://github.com/riboseinc/asciidoctor-bibliography[asciidoctor-bibliography] gem.
 
 === Terms and Definitions
 
