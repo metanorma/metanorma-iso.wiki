@@ -159,8 +159,29 @@ NOTE: The starch of waxy rice consists almost entirely of amylopectin. The kerne
 [.source]
 <<ISO7301,section 3.2>>, The term "cargo rice" is shown as deprecated,
 and Note 1 to entry is not included here
-
 --
+
+Asciidoc does not permit macros to be nested inside other macros; so the following markup, introducing a stem expression as an admitted term, is illegal. (The use of stem expressions as preferred terms is not a problem, because the macro appears as a header.)
+
+[source,asciidoc]
+--
+=== stem:[t_90] 
+alt:[stem:[t_A]]
+
+Time to launch.
+--
+
+However, the gem will treat any standalone paragraph in a term section, consisting of just a stem macro, as an admitted term:
+
+[source,asciidoc]
+--
+=== stem:[t_90] 
+
+stem:[t_A]
+
+Time to launch.
+--
+
 
 === Symbols and Abbreviations
 
