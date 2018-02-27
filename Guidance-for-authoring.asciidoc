@@ -77,6 +77,14 @@ If an ISO reference is in preparation, ISO/IEC DIR 2 dictates that details of th
 * [[[ISO16634,ISO 16634:--]]] footnote:[Under preparation. (Stage at the time of publication ISO/DIS 16634)], _Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs -- Determination of the total nitrogen content by combustion according to the Dumas principle and calculation of the crude protein content_
 --
 
+If an ISO reference includes all parts of the standard, that is indicated by appending `(all parts)` after the reference anchor:
+
+[source,asciidoc]
+--
+* [[[ISO16634,ISO 16634 (all parts)]]] _Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs -- Determination of the total nitrogen content by combustion according to the Dumas principle and calculation of the crude protein content_
+--
+
+
 In informative references, ISO references are still given with the same format of bibliographic anchor, and they are cited by ISO document code -- although they are displayed with an incrementing reference number in brackets instead. So
 
 [source,asciidoc]
