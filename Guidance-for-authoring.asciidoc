@@ -241,6 +241,25 @@ P:: point of the curve corresponding to a cooking time of stem:[t_90]
 NOTE: These results are based on a study carried out on three different types of kernel.
 --
 
+Subfigures are entered by including images in an Asciidoc example:
+
+[source,asciidoc]
+--
+[[figureC-2]]
+.Stages of gelatinization
+====
+.Initial stages: No grains are fully gelatinized (ungelatinized starch granules are visible inside the kernels)
+image::rice_images/rice_image3_1.png[]
+
+.Intermediate stages: Some fully gelatinized kernels are visible
+image::rice_images/rice_image3_2.png[]
+
+.Final stages: All kernels are fully gelatinized
+image::rice_images/rice_image3_3.png[]
+
+====
+--
+
 === Tables
 
 Asciidoc tables are quite powerful for a non-XML markup language, but we have had to add the option of multiple header rows (attribute `headerrows=n`), to deal with the complexity of ISO tables with labels, variables, and units lining up in the header.
