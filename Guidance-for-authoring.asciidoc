@@ -35,6 +35,8 @@ IDREF "last_conformance_class" without matching ID @ 649:236
 IDREF "Annex-A" without matching ID @ 308:141
 --
 
+Currently validation only processes English-language text for language-specific rules (e.g. requirements); French validation is planned.
+
 == Document header
 
 The core metadata about the standard comes from the Asciidoc document header (the list of colon-delimited attributes at the start of the document), and the https://github.com/riboseinc/asciidoctor-iso#document-attributes[README documents what those fields should be]. Use the Rice document as a template, and be careful about sticking to the guidelines on populating them.
