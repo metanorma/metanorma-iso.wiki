@@ -221,6 +221,8 @@ Text
 Text
 --
 
+The numbering of annexes and appendices is automatic: do not insert "Annex A" or "Appendix 1" as part of the title. Annex and Appendix titles can be left blank, as with Clauses.
+
 == Text markup
 
 === Mathematical formatting
