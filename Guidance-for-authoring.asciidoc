@@ -61,9 +61,10 @@ The Foreword of an ISO standard is detected as any text between the document hea
 
 In the Rice document, Asciidoctor section numbering is disabled for the Foreword and Introduction, and reenabled for the Scope. Again, the gem will number those sections correctly whatever the markup.
 
-The Normative References and the Bibliography must be preceded by the style attribute `[bibliography]`, so that the references they contain may be recognised as such. Similarly, all annexes must be preceded by the style attribute `[appendix]`, in order to be recognised correctly. For ISO standards, annexes are treated as informative by default; if they are normative, they must additionally be tagged with a subtype of "normative" (so `[appendix,subtype=normative]`).
 
 === Bibliographies
+
+The Normative References and the Bibliography must be preceded by the style attribute `[bibliography]`, so that the references they contain may be recognised as such. 
 
 All bibliographic entries must be given as unordered lists. 
 
@@ -205,7 +206,9 @@ Blank subclause headings can be given as `=== {blank}`. Inline subclause heading
 
 === Annexes
 
-Normative clauses are indicated with the attribute `[obligation=informative]`; they are normative by default.
+All annexes must be preceded by the style attribute `[appendix]`, in order to be recognised correctly. For ISO standards, annexes are treated as informative by default; if they are normative, they must additionally be tagged with an obligation of "normative" (so `[appendix, obligation=normative]`).
+
+Appendixes to annexes can occur, although they are not mentioned in ISO/IEC DIR 2; ISO/IEC DIR 1 features them. They must be tagged with an option attribute of "appendix" (so `[appendix,%appendix]`).
 
 == Text markup
 
