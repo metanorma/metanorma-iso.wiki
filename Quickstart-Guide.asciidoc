@@ -84,7 +84,7 @@ This document specifies minimum requirements and test methods for rice (_Oryza s
 --
 
 * https://asciidoctor.org/docs/user-manual/#anchordef[Anchors] (for internal cross-references): these can be defined for any section or subsection, and any block (e.g. images, lists, examples, formulas, and so forth). The numbering of all blocks and clauses is automated, and does not need to be provided in the text.
-* https://asciidoctor.org/docs/user-manual/#internal-cross-references[Internal Cross-references] reference anchors within the document. The text for these is also automated, to follow ISO/IEC DIR 2, including naming the container of a block where required (e.g. `B.6, Formula (B.1)` for a formula in an annex).
+* https://asciidoctor.org/docs/user-manual/#internal-cross-references[Internal Cross-references] reference anchors within the document. By default, the text for these is also automated, to follow ISO/IEC DIR 2, including naming the container of a block where required (e.g. `B.6, Formula (B.1)` for a formula in an annex). However, cross-references can supply their own text as an override, following a comma (e.g. `<<AnnexB,the following annex>>`).
 
 [source,asciidoctor]
 --
@@ -94,6 +94,13 @@ The International Organization for Standardization (ISO) draws attention to the 
 [[figureA-1]]
 .Split-it-right sample divider
 image::images/rice_image1.png[]
+--
+
+* https://asciidoctor.org/docs/user-manual/#url[URLs]
+
+[source,asciidoctor]
+--
+http://www.iso.org/obp[OBP]
 --
 
 === Blocks
