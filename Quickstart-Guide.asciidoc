@@ -61,7 +61,9 @@ The Rice document illustrates almost the full range of formatting available via 
 
 Syntax includes the following; the links are to the Asciidoctor User Manual:
 
-* https://asciidoctor.org/docs/user-manual/#doc-header[Document header]: attributes of the document, which typically appear in the coverpage (if at all), rather than in the document proper. The permitted attributes for Asciidoctor-ISO, and their expected values, are documented in the https://github.com/riboseinc/asciidoctor-iso#document-attributes[Asciidoctor-ISO Readme]. Note that the author line expected in Asciidoctor is not used; the title line is likewise ignored, in favour of attributes describing the three-part bilingual title.
+=== https://asciidoctor.org/docs/user-manual/#doc-header[Document header]
+
+Attributes of the document, which typically appear in the coverpage (if at all), rather than in the document proper. The permitted attributes for Asciidoctor-ISO, and their expected values, are documented in the https://github.com/riboseinc/asciidoctor-iso#document-attributes[Asciidoctor-ISO Readme]. Note that the author line expected in Asciidoctor is not used; the title line is likewise ignored, in favour of attributes describing the three-part bilingual title.
 
 [source,asciidoctor]
 --
@@ -69,29 +71,8 @@ Syntax includes the following; the links are to the Asciidoctor User Manual:
 :docnumber: 17301
 :tc-docnumber: 17301
 :ref-docnumber: ISO 17301-1:2016(E)
-:partnumber: 1
-:edition: 2
-:revdate: 2016-05-01
-:copyright-year: 2016
-:language: en
-:title-intro-en: Cereals and pulses
-:title-main-en: Specifications and test methods
-:title-part-en: Rice
-:title-intro-fr: Céréales et légumineuses
-:title-main-fr: Spécification et méthodes d'essai
-:title-part-fr: Riz
-:doctype: international-standard
-:docstage: 30
-:docsubstage: 92
-:draft:
-:technical-committee-number: 34
-:technical-committee: Food products
-:subcommittee-number: 4
-:subcommittee: Cereals and pulses
-:workgroup-number: 3
-:workgroup: Rice Group
-:stem:
-:xrefstyle: short
+...
+--
 
 --
 
