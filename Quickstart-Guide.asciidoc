@@ -83,6 +83,20 @@ Attributes of the document, which typically appear in the coverpage (if at all),
 This document specifies minimum requirements and test methods for rice (_Oryza sativa L._).
 --
 
+* https://asciidoctor.org/docs/user-manual/#anchordef[Anchors] (for internal cross-references): these can be defined for any section or subsection, and any block (e.g. images, lists, examples, formulas, and so forth). The numbering of all blocks and clauses is automated, and does not need to be provided in the text.
+* https://asciidoctor.org/docs/user-manual/#internal-cross-references[Internal Cross-references) reference anchors within the document. The text for these is also automated, to follow ISO/IEC DIR 2, including naming the container of a block where required (e.g. `B.6, Formula (B.1)` for a formula in an annex).
+
+[source,asciidoctor]
+--
+The International Organization for Standardization (ISO) draws attention to the fact that it is claimed that compliance with this document may involve the use of a patent concerning sample dividers given in <<AnnexA>> and shown in <<figureA-1>>.
+
+...
+[[figureA-1]]
+.Split-it-right sample divider
+image::images/rice_image1.png[]
+--
+
+
 === Sections
 
 * The Asciidoctor https://asciidoctor.org/docs/user-manual/#doc-preamble[Document preamble] is treated as the document Foreword: it is the text appearing between the document header and the first section header.
@@ -98,18 +112,16 @@ ISO (the International Organization for Standardization)
 
 [source,asciidoctor]
 --
-== Scope
+== Sampling
+Sampling shall be carried out in accordance with <<ISO24333,clause 5>>
 
-This document specifies minimum requirements and test methods for rice (_Oryza sativa L._).
+== Test methods
 
-It is applicable to husked rice, husked parboiled rice, milled rice and milled parboiled rice, suitable for human consumption, directly or after reconditioning.
+=== Moisture content
 
-It is not applicable to cooked rice products.
+Determine the mass fraction of moisture in accordance with the method specified in <<ISO712>>.
+...
 
-[bibliography]
-== Normative References
-
-The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.
 --
 
 
