@@ -55,7 +55,45 @@ The https://www.iso.org/publication/PUB100407.html["Rice document"] is the ISO's
 
 The `iso-rice-en.adoc` document consists of a document header, and it references the separate `body/body-en.adoc` document for the document proper (`include::body/body-en.adoc[]`). You can just continue on with the document text after the document header—so long as you remember to leave a blank line between the two.
 
-== Demonstrate AsciiDoc syntax that is supported
+== AsciiDoc syntax supported
+
+The Rice document illustrates almost the full range of formatting available via Asciidoctor; Annex E (which is not in the original) illustrates features not demonstrated in the original document. 
+
+Syntax includes the following; the links are to the Asciidoctor User Manual:
+
+* https://asciidoctor.org/docs/user-manual/#doc-header[Document header]: attributes of the document, which typically appear in the coverpage (if at all), rather than in the document proper. The permitted attributes for Asciidoctor-ISO, and their expected values, are documented in the https://github.com/riboseinc/asciidoctor-iso#document-attributes[Asciidoctor-ISO Readme]. Note that the author line expected in Asciidoctor is not used; the title line is likewise ignored, in favour of attributes describing the three-part bilingual title.
+
+[source,asciidoctor]
+--
+= Rice model
+:docnumber: 17301
+:tc-docnumber: 17301
+:ref-docnumber: ISO 17301-1:2016(E)
+:partnumber: 1
+:edition: 2
+:revdate: 2016-05-01
+:copyright-year: 2016
+:language: en
+:title-intro-en: Cereals and pulses
+:title-main-en: Specifications and test methods
+:title-part-en: Rice
+:title-intro-fr: Céréales et légumineuses
+:title-main-fr: Spécification et méthodes d'essai
+:title-part-fr: Riz
+:doctype: international-standard
+:docstage: 30
+:docsubstage: 92
+:draft:
+:technical-committee-number: 34
+:technical-committee: Food products
+:subcommittee-number: 4
+:subcommittee: Cereals and pulses
+:workgroup-number: 3
+:workgroup: Rice Group
+:stem:
+:xrefstyle: short
+
+--
 
 == Demonstrate AsciiISO specific syntax (like the T&D ones)
 
