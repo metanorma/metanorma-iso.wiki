@@ -53,7 +53,7 @@ To author Asciidoctor documents, you need to be familiar with the Asciidoctor sy
 
 The https://www.iso.org/publication/PUB100407.html["Rice document"] is the ISO's model document of an international standard. An Asciidoctor-ISO version of the document is available at https://github.com/riboseinc/isodoc-rice/ . We suggest downloading the site, and editing it.
 
- https://github.com/riboseinc/isodoc-rice/
+The `iso-rice-en.adoc` document consists of a document header, and it references the separate `body/body-en.adoc` document for the document proper (`include::body/body-en.adoc[]`). You can just continue on with the document text after the document header—so long as you remember to leave a blank line between the two.
 
 == Demonstrate AsciiDoc syntax that is supported
 
