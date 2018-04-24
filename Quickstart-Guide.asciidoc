@@ -1,8 +1,51 @@
 = Quickstart Guide for Asciidoctor-ISO
 
+This is a guide on how to get started using Asciidoctor-ISO to create ISO standards documents compliant with http://www.iec.ch/members_experts/refdocs/iec/isoiecdir-2%7Bed7.0%7Den.pdf[ISO/IEC DIR 2 "Principles and rules for the structure and drafting of ISO and IEC documents"], in Microsoft Word and HTML formats.
+
 == Installation instructions
 
-== How to setup a repo
+The Asciidoctor-ISO tool is a https://en.wikipedia.org/wiki/RubyGems[Ruby gem], and works on the command line. The https://en.wikipedia.org/wiki/Ruby_programming_language[Ruby programming language] can be installed on Windows (e.g. https://rubyinstaller.org), but is typically run on a Unix command line—including Linux and MacOS. The following instructions are for the Unix console. 
+
+Asciidoctor-ISO in turn builds on the https://asciidoctor.org[Asciidoctor gem], which interprets the Asciidoctor markup language in Ruby. Installing the Asciidoctor-ISO gem will install the Asciidoctor gem, if it is not already installed.
+
+Ruby comes with Linux and MacOS. Asciidoctor-ISO uses Ruby 2.4.0, and you may need to update your Ruby instance to use that version. Refer to https://www.ruby-lang.org/en/documentation/installation/
+
+You can install the Asciidoctor-ISO gem, and all its dependencies, through the Ruby gem installer:
+
+[source,console]
+--
+gem install asciidoctor-iso
+--
+
+If you want the latest version of the gem (which is still heavily under development), you can install it from github:
+
+[source,console]
+--
+git clone https://github.com/riboseinc/asciidoctor-iso.git
+cd asciidoctor-iso
+gem build *.gemspec
+gem install *.gem
+--
+
+== How to set up a new project
+
+At its simplest, all you need is a text document in Asciidoctor format, which you compile using the Asciidoctor-ISO gem. To keep document dependencies in order, you should keep your document in a distinct folder:
+
+[source,console]
+--
+mkdir new_standard
+cd new_standard
+vi new_standard.adoc
+--
+
+To compile the document, execute the `asciidoctor` script, flagging it to use the ISO variant:
+
+[source,console]
+--
+asciidoctor --trace -b iso -r 'asciidoctor-iso' new_standard.adoc
+--
+
+This will generate two files from the `new_standard.adoc` document (provided it is well-formed!): `new_standard.html` is a standalone HTML document, and `new_standard.doc` is a Word document (currently in the pre-2007 .doc format, but Microsoft Word will open it fine).
 
 == Point to https://github.com/riboseinc/isodoc-rice/
 
@@ -17,3 +60,5 @@
 == how to add images
 
 == how to add equations
+
+== Further Reading
