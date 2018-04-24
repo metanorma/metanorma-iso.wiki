@@ -205,7 +205,7 @@ _____
 * https://asciidoctor.org/docs/user-manual/#listing-blocks[Listing blocks] (source code), including https://asciidoctor.org/docs/user-manual/#callouts[source code callouts]
 
 [source,asciidoctor]
---
+----
 .Sample Code
 ====
 
@@ -218,7 +218,7 @@ end
 --
 <1> This is an annotation
 ====
---
+----
 
 * https://asciidoctor.org/docs/user-manual/#comments[Comments] (which are *not* rendered in the output)
 
