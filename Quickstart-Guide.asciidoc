@@ -76,7 +76,7 @@ Attributes of the document, which typically appear in the coverpage (if at all),
 
 === Inline formatting
 
-* https://asciidoctor.org/docs/user-manual/#formatting-marks[Formatting marks]: bold, italic, monospace
+* https://asciidoctor.org/docs/user-manual/#text-formatting[Formatting marks]: bold, italic, monospace, subscript, superscript
 
 [source,asciidoctor]
 --
@@ -96,10 +96,30 @@ The International Organization for Standardization (ISO) draws attention to the 
 image::images/rice_image1.png[]
 --
 
+=== https://asciidoctor.org/docs/user-manual/#delimited-blocks[Delimited Blocks]
+
+* https://asciidoctor.org/docs/user-manual/#unordered-lists[Unordered lists]
+
+[source,asciidoctor]
+--
+The main changes compared to the previous edition are:
+
+* updated normative references;
+* deletion of 4.3.
+--
+
+* https://asciidoctor.org/docs/user-manual/#ordered-lists[Ordered lists]. Note that ISO/IEC presupposes that the first level of an ordered list is indexed with a lowercase letter. The gem automatically creates labels for the nested levels of ordered lists, and ignores any https://asciidoctor.org/docs/user-manual/#numbering-styles[numbering styles] indicated by the user.
+
+[source,asciidoctor]
+--
+. the sampling method used;
+. the test method used;
+. the test result(s) obtained or, if the repeatability has been checked, the final quoted result obtained;
+--
 
 === Sections
 
-* The Asciidoctor https://asciidoctor.org/docs/user-manual/#doc-preamble[Document preamble] is treated as the document Foreword: it is the text appearing between the document header and the first section header.
+* The Asciidoctor https://asciidoctor.org/docs/user-manual/#doc-preamble[Document preamble] is treated as the document Foreword: it is the text appearing between the document header and the first section header. (Note that the foreword is here given a https://asciidoctor.org/docs/user-manual/#title[block title], but that will be provided automatically anyway.)
 
 [source,asciidoctor]
 --
