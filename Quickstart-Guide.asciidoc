@@ -74,7 +74,15 @@ Attributes of the document, which typically appear in the coverpage (if at all),
 ...
 --
 
+=== Inline formatting
+
+* https://asciidoctor.org/docs/user-manual/#formatting-marks[Formatting marks]: bold, italic, monospace
+
+[source,asciidoctor]
 --
+This document specifies minimum requirements and test methods for rice (_Oryza sativa L._).
+--
+
 
 == Demonstrate AsciiISO specific syntax (like the T&D ones)
 
