@@ -96,7 +96,9 @@ The International Organization for Standardization (ISO) draws attention to the 
 image::images/rice_image1.png[]
 --
 
-=== https://asciidoctor.org/docs/user-manual/#delimited-blocks[Delimited Blocks]
+=== Blocks
+
+Blocks are groupings of paragraphs and text into larger units, commonly https://asciidoctor.org/docs/user-manual/#delimited-blocks[delimited], and optionally including a https://asciidoctor.org/docs/user-manual/#title[title] and https://asciidoctor.org/docs/user-manual/#metadata-2[metadata].
 
 * https://asciidoctor.org/docs/user-manual/#unordered-lists[Unordered lists]
 
@@ -115,6 +117,31 @@ The main changes compared to the previous edition are:
 . the sampling method used;
 . the test method used;
 . the test result(s) obtained or, if the repeatability has been checked, the final quoted result obtained;
+--
+
+* https://asciidoctor.org/docs/user-manual/#labeled-list[Definition lists]. These are used for all keys of figures and formulae:
+
+[source,asciidoctor]
+--
+stem:[w]:: is the mass fraction of grains with a particular defect in the test sample;
+stem:[m_D]:: is the mass, in grams, of grains with that defect;
+stem:[m_S]:: is the mass, in grams, of the test sample.
+--
+
+* https://asciidoctor.org/docs/user-manual/#tables[Tables]. Asciidoctor supports a rich range of table formatting (which the Asciidoctor-ISO gem extends further).
+
+[source,asciidoctor]
+--
+[[tableD-1]]
+[cols="<,^,^,^,^",headerrows=2]
+.Repeatability and reproducibility of husked rice yield
+|===
+.2+| Description 4+| Rice sample
+| Arborio | Drago footnote:[Parboiled rice.] | Balilla | Thaibonnet
+
+| Number of laboratories retained after eliminating outliers | 13 | 11 | 13 | 13
+| Mean value, g/100 g | 81,2 | 82,0 | 81,8 | 77,7
+|===
 --
 
 === Sections
