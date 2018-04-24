@@ -59,7 +59,7 @@ The `iso-rice-en.adoc` document consists of a document header, and it references
 
 The Rice document illustrates almost the full range of formatting available via Asciidoctor; Annex E (which is not in the original) illustrates features not demonstrated in the original document. 
 
-Syntax includes the following; the links are to the Asciidoctor User Manual:
+Syntax includes the following; the links are to the Asciidoctor User Manual. All examples are taken from the Asciidoctor-ISO Rice document.
 
 === https://asciidoctor.org/docs/user-manual/#doc-header[Document header]
 
@@ -170,7 +170,41 @@ footnote:[The time stem:[t_90] was estimated to be 18,2 min for this example.]
 CAUTION: Only use paddy or parboiled rice for the determination of husked rice yield.
 --
 
+* https://asciidoctor.org/docs/user-manual/#prose-excerpts-quotes-and-verses[Block quotes]
 
+[source,asciidoctor]
+--
+[quote, ISO, "ISO7301,clause 1"]
+_____
+This International Standard gives the minimum specifications for rice (_Oryza sativa_ L.) which is subject to international trade. It is applicable to the following types: husked rice and milled rice, parboiled or not, intended for direct human consumption. It is neither applicable to other products derived from rice, nor to waxy rice (glutinous rice).
+_____
+--
+
+
+* https://asciidoctor.org/docs/user-manual/#example[Examples]
+
+[source,asciidoctor]
+--
+.Sample Code
+====
+
+[source,ruby]
+--
+puts "Hello, world."
+%w{a b c}.each do |x| <1>
+  puts x
+end
+--
+<1> This is an annotation
+====
+--
+
+* https://asciidoctor.org/docs/user-manual/#comments[Comments] (which are *not* rendered in the output)
+
+[source,ruby]
+--
+// all terms and defs references are dated
+--
 
 === Sections
 
