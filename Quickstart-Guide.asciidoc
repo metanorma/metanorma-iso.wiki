@@ -83,6 +83,35 @@ Attributes of the document, which typically appear in the coverpage (if at all),
 This document specifies minimum requirements and test methods for rice (_Oryza sativa L._).
 --
 
+=== Sections
+
+* The Asciidoctor https://asciidoctor.org/docs/user-manual/#doc-preamble[Document preamble] is treated as the document Foreword: it is the text appearing between the document header and the first section header.
+
+[source,asciidoctor]
+--
+[[foreword]]
+.Foreword
+ISO (the International Organization for Standardization)
+--
+
+* The Asciidoctor https://asciidoctor.org/docs/user-manual/#sections[Sections] correspond to ISO clauses, starting with the Introduction (if present). Each section and subsection is delimited with a header; the number of equal signs before the header indicate the level of nesting of the section, starting with two equal signs. No numbering should be given for any header: numbering is done automatically by the gem.
+
+[source,asciidoctor]
+--
+== Scope
+
+This document specifies minimum requirements and test methods for rice (_Oryza sativa L._).
+
+It is applicable to husked rice, husked parboiled rice, milled rice and milled parboiled rice, suitable for human consumption, directly or after reconditioning.
+
+It is not applicable to cooked rice products.
+
+[bibliography]
+== Normative References
+
+The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.
+--
+
 
 == Demonstrate AsciiISO specific syntax (like the T&D ones)
 
