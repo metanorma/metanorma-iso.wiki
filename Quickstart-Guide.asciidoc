@@ -84,7 +84,7 @@ This document specifies minimum requirements and test methods for rice (_Oryza s
 --
 
 * https://asciidoctor.org/docs/user-manual/#anchordef[Anchors] (for internal cross-references): these can be defined for any section or subsection, and any block (e.g. images, lists, examples, formulas, and so forth). The numbering of all blocks and clauses is automated, and does not need to be provided in the text.
-* https://asciidoctor.org/docs/user-manual/#internal-cross-references[Internal Cross-references] reference anchors within the document. By default, the text for these is also automated, to follow ISO/IEC DIR 2, including naming the container of a block where required (e.g. `B.6, Formula (B.1)` for a formula in an annex). However, cross-references can supply their own text as an override, following a comma (e.g. `<<AnnexB,the following annex>>`).
+* https://asciidoctor.org/docs/user-manual/#internal-cross-references[Internal Cross-references] reference anchors within the document. By default, the text for these is also automated, to follow ISO/IEC DIR 2, including naming the container of a block where required (e.g. `B.6, Formula (B.1)` for a formula in an annex). However, cross-references can supply their own text as an override, following a comma (e.g. `<``<AnnexB,the following annex>``>`).
 
 [source,asciidoctor]
 --
@@ -102,6 +102,8 @@ image::images/rice_image1.png[]
 --
 http://www.iso.org/obp[OBP]
 --
+
+
 
 === Blocks
 
@@ -150,6 +152,25 @@ stem:[m_S]:: is the mass, in grams, of the test sample.
 | Mean value, g/100 g | 81,2 | 82,0 | 81,8 | 77,7
 |===
 --
+
+* https://asciidoctor.org/docs/user-manual/#images[Images], which are mapped to ISO figures, with accompanying titles:
+
+[source,asciidoctor]
+--
+[[figureC-1]]
+.Typical gelatinization curve
+image::images/rice_image2.png[]
+footnote:[The time stem:[t_90] was estimated to be 18,2 min for this example.]
+--
+
+* https://asciidoctor.org/docs/user-manual/#admonition[Admonitions], which express Notes, Warnings, Cautions, etc.
+
+[source,asciidoctor]
+--
+CAUTION: Only use paddy or parboiled rice for the determination of husked rice yield.
+--
+
+
 
 === Sections
 
