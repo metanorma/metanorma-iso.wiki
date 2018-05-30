@@ -119,7 +119,7 @@ ____
 
 ==== ISO Reference Fetching
 
-If any bibliographic entry has a label prefixed with `ISO`, e.g. `[[[ricepotentialmilling,ISO 6646]]]`, the gem accesses the ISO website (via the `isobib` stem), and screenscrapes the details of the item, overriding any content about the item provided in the document.
+If any bibliographic entry has a label prefixed with `ISO`, e.g. `[[` `[ricepotentialmilling,ISO 6646]` `]]`, the gem accesses the ISO website (via the `isobib` stem), and screenscrapes the details of that item. The screenscraped data overrides any content about the item provided in the document, since the ISO website is treated as the bibliographic source of truth on ISO documents.
 
 ==== Non-ISO References
 
