@@ -72,7 +72,7 @@ Currently the gem only supports formatted citations, which are given as such in 
 
 ==== ISO References
 
-For ISO and related standards, the entry must be preceded by a bibliographic anchor, in triple brackets: this consists of an internal identifier (used in citations), followed by the ISO identifier for the reference. For example:
+For ISO and related standards, the entry must be preceded by a bibliographic anchor, in triple brackets: this consists of an internal identifier (used in citations), followed by the ISO identifier for the reference as its label. For example:
 
 [source,asciidoc]
 --
@@ -116,6 +116,10 @@ ____
 
 [1] ISO 3696, _Water for analytical laboratory use -- Specification and test methods_
 ____
+
+==== ISO Reference Fetching
+
+If any bibliographic entry has a label prefixed with `ISO`, e.g. `[[[ricepotentialmilling,ISO 6646]]]`, the gem accesses the ISO website (via the `isobib` stem), and screenscrapes the details of the item, overriding any content about the item provided in the document.
 
 ==== Non-ISO References
 
