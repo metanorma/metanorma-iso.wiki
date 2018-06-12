@@ -369,6 +369,6 @@ Currently the gem only supports pre-formatted citations; work is underway to cre
 
 === Annexes
 
-For ISO standards, annexes are treated as informative by default; if they are normative, they must additionally be tagged with an obligation of "normative" (so `[appendix, obligation=normative]`).
+For ISO standards, annexes are treated as normative by default; if they are informative, they must additionally be tagged with an obligation of "informative" (so `[appendix, obligation=informative]`).
 
 The numbering of annexes and appendices is automatic: do not insert "Annex A" or "Appendix 1" as part of the title.
