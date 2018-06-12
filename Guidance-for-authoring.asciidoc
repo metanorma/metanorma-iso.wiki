@@ -210,7 +210,7 @@ Blank subclause headings can be given as `=== {blank}`. Inline subclause heading
 
 === Annexes
 
-All annexes must be preceded by the style attribute `[appendix]`, in order to be recognised correctly. For ISO standards, annexes are treated as informative by default; if they are normative, they must additionally be tagged with an obligation of "normative" (so `[appendix, obligation=normative]`).
+All annexes must be preceded by the style attribute `[appendix]`, in order to be recognised correctly. For ISO standards, annexes are treated as normative by default; if they are informative, they must additionally be tagged with an obligation of "informative" (so `[appendix, obligation= informative]`).
 
 Appendixes to annexes can occur, although they are not mentioned in ISO/IEC DIR 2; ISO/IEC DIR 1 features them. They are marked up as immediate subsections of annexes, and must be tagged with an option attribute of "appendix":
 
