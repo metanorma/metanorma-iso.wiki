@@ -321,6 +321,8 @@ NOTE: The starch of waxy rice consists almost entirely of amylopectin. The kerne
 and Note 1 to entry is not included here
 --
 
+Term banks such as the http://www.electropedia.org[IEV] must be treated like any other document, with terms treated as clauses; e.g. `<<IEV,clause 103-01-01>>`. The IEV by ISO convention will be left out of the output rendering of ISO standards.
+
 === References (Normative, Informative)
 
 All bibliographic entries must be given as unordered lists. Normative references are expected to include only ISO and related standards; informative references may include any source.
