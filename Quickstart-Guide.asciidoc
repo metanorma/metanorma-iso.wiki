@@ -353,20 +353,18 @@ For details concerning the use of the Dumas method, see References <<ref10>> and
 * [[[ref16,16]]] [smallcap]#Tkachuk R.# Nitrogen-to-protein conversion factors for cereals and oilseed meals. _Cereal Chem._ 1969, *46* (4) pp 419-423
 --
 
-In cross-references, bibliographic localities (e.g. page numbers, clause numbers) can be added directly after the comma, as part of the cross-reference text. Bibliographic localities are expressed as a sequence of lowercase locality type followed by the locality number or range:
+In cross-references, bibliographic localities (e.g. page numbers, clause numbers) can be added directly after the comma, as part of the cross-reference text. Bibliographic localities are expressed as a sequence of lowercase locality type, then an equal sign, then by the locality number or range:
 
 [source,asciidoctor]
 --
-<<ISO7301,clause 3.1>>
+<<ISO7301,clause=3.1>>
 
-NOTE: This table is based on <<ISO7301,table 1>>.
+NOTE: This table is based on <<ISO7301,table=1>>.
 
-Sampling shall be carried out in accordance with <<ISO24333,clause 5>>
+Sampling shall be carried out in accordance with <<ISO24333,clause=5>>
 --
 
-ISO clause references in particular will suppress the word "Clause" before a subclause reference, following ISO/IEC DIR 2: `<``<ISO24333,clause 5>``>` will be rendered as _ISO 24333, Clause 5_, but `<``<ISO7301,clause 3.1>``>` will be rendered as _ISO 7301, 3.1_.
-
-Currently the gem only supports pre-formatted citations; work is underway to create a gem that looks up the title of an ISO reference given its identifier.
+ISO clause references in particular will suppress the word "Clause" before a subclause reference, following ISO/IEC DIR 2: `<``<ISO24333,clause=5>``>` will be rendered as _ISO 24333, Clause 5_, but `<``<ISO7301,clause=3.1>``>` will be rendered as _ISO 7301, 3.1_.
 
 
 === Annexes
