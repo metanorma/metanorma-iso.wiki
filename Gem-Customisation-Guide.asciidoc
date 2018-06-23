@@ -64,7 +64,7 @@ The customisations needed for Isodoc::Rsd are more extensive. Three base classes
 * `Isodoc::HtmlConvert` converts Standoc XML to HTML.
 * `Isodoc::WordConvert` converts Standoc XML to Word HTML; the https://github.com/riboseinc/html2doc[html2doc] gem then converts this to a .doc document.
 
-The `Isodoc::HtmlConvert` and `Isodoc::WordConvert` overlap substantially, as both use variants of HTML; in fact the files rsdhtmlrender.rb and rsdwordrender.rb are deliberately identical, apart from the class their code belongs to. However there is no reason not to make substantially different rendering choices in the HTML and Word branches of the code.
+The `Isodoc::HtmlConvert` and `Isodoc::WordConvert` overlap substantially, as both use variants of HTML; in fact the files `rsdhtmlrender.rb` and `rsdwordrender.rb` are deliberately identical, apart from the class their code belongs to. However there is no reason not to make substantially different rendering choices in the HTML and Word branches of the code.
 
 = How can I style the resulting HTML output?
 
