@@ -43,7 +43,7 @@ The tool chains currently available proceed in two steps: map an input markup la
 
 Your adaptation of the toolchain will need to instantiate these two modules. The connection between the two steps is taken care of in the toolchain, and metanorma explicitly invokes the two steps, feeding the XML output of the first step as input into the second. The RSD gem outputs both Word and HTML; you can choose to output only Word (as is done in Asciidoctor-m3d), or only HTML (as is done in Asciidoctor-csand), and you can choose to generate PDF from HTML as well (as is done in Asciidoctor-csd).
 
-The modules involve classes which rely on inheritance from other classes; the current gems all use Asciidoctor::ISO::Converter and Isodoc::{Metadata, Convert, WordConvert} as their base classes. This allows the standards-specific classes to be quite succinct, as most of their behaviour is inherited from other classes; but it also means that you need to be familiar with the underlying gems, in order to do most customisation.
+The modules involve classes which rely on inheritance from other classes; the current gems all use Asciidoctor::ISO::Converter and Isodoc::{Metadata, HtmlConvert, WordConvert} as their base classes. This allows the standards-specific classes to be quite succinct, as most of their behaviour is inherited from other classes; but it also means that you need to be familiar with the underlying gems, in order to do most customisation.
 
 In the case of Asciidoctor::X, the changes you will need to make involve the intermediate XML representation of your document; e.g. adding different enums, or adding new elements. The adaptations in Asciidoctor::Rsd::Converter are limited, and most projects can take them across as is: 
 
@@ -61,10 +61,10 @@ In the case of Asciidoctor::X, the changes you will need to make involve the int
 The customisations needed for Isodoc::Rsd are more extensive. Three base classes are involved: 
 
 * Isodoc::Metadata processes the metadata about the document stored in `//bibdata`. This information typically ends up in the document title page, as opposed to the document body. For that reason, metadata is extracted into a hash, which is passed to document output (title page, Word header) via the https://shopify.github.io/liquid/[Liquid template language].
-* Isodoc::Converter converts Standoc XML to HTML.
-* Isodoc::WordConverter converts Standoc XML to Word HTML; the https://github.com/riboseinc/html2doc[html2doc] gem then converts this to a .doc document.
+* Isodoc::HtmlConvert converts Standoc XML to HTML.
+* Isodoc::WordConvert converts Standoc XML to Word HTML; the https://github.com/riboseinc/html2doc[html2doc] gem then converts this to a .doc document.
 
-The Isodoc::Converter and Isodoc::WordConverter overlap substantially, as both use variants of HTML; in fact the files rsdhtmlrender.rb and rsdwordrender.rb are deliberately identical, apart from the class their code belongs to. However there is no reason not to make substantially different rendering choices in the HTML and Word branches of the code.
+The Isodoc::HtmlConvert and Isodoc::WordConvert overlap substantially, as both use variants of HTML; in fact the files rsdhtmlrender.rb and rsdwordrender.rb are deliberately identical, apart from the class their code belongs to. However there is no reason not to make substantially different rendering choices in the HTML and Word branches of the code.
 
 = How can I style the resulting HTML output?
 
@@ -73,28 +73,28 @@ The Isodoc::Converter and Isodoc::WordConverter overlap substantially, as both u
 * Clone the asciidoctor-rsd gem: https://github.com/riboseinc/asciidoctor-rsd.
 * Edit the `html_rsd_titlepage.html` and `html_rsd_intro.html` pages to match your organisation's branding.
 ** Leave the Liquid Template instructions alone (`{{`, `{%`) unless you know what you're doing with them: they are how the pages are populated with metadata.
-* Edit the `default_fonts()` method in your IsoDoc::...::Convert class, to match your desired fonts.
+* Edit the `default_fonts()` method in your IsoDoc::...::HtmlConvert class, to match your desired fonts.
 * Edit the `htmlstyle.scss` stylesheet to match your organisation's branding. The classes already in place there are used to style existing blocks of text; refer to the sample documents included in the gem (`spec/examples`) for their use.
 ====
 
-Styling of output is intended to be configurable. HTML stylesheets are in https://sass-lang.com/guide[SCSS], with their fonts populated through the `default_fonts()` method in the IsoDoc::...::Convert class. Frontispiece content is templated, populated from metadata parsed in the IsoDoc::...::Metadata class, via https://shopify.github.io/liquid/[Liquid templates]. That means you can change the styling of output documents readily, so long as you are aware of the functionality of the stylesheet.
+Styling of output is intended to be configurable. HTML stylesheets are in https://sass-lang.com/guide[SCSS], with their fonts populated through the `default_fonts()` method in the IsoDoc::...::HtmlConvert class. Frontispiece content is templated, populated from metadata parsed in the IsoDoc::...::Metadata class, via https://shopify.github.io/liquid/[Liquid templates]. That means you can change the styling of output documents readily, so long as you are aware of the functionality of the stylesheet.
 
 * Styling information is stored in the .../lib/isodoc/html folder of the gem, and applies to both Word and HTML content. For HTML content, the relevant files are html_*_titlepage.html (title page HTML template), html_*_intro.html (introductory HTML template, typically restricted to Table of Contents), scripts.html (Javascript scripts), and htmlstyle.scss (the HTML stylesheet).
-* The styling files to be loaded in are set in the `initialize()` method of IsoDoc::...::Convert. Additional files (e.g. logos) can be loaded there; for them to be access during document generation, they need to be copied to the working directory. (They can be removed subsequently by adding them to the `@files_to_delete` array. All image files are copied into an `_html` subdirectory.)
+* The styling files to be loaded in are set in the `initialize()` method of IsoDoc::...::HtmlConvert. Additional files (e.g. logos) can be loaded there; for them to be access during document generation, they need to be copied to the working directory. (They can be removed subsequently by adding them to the `@files_to_delete` array. All image files are copied into an `_html` subdirectory.)
 * The HTML templates are populated through Liquid Templates: variables in `{{` correspond to the hash keys for metadata extracted in IsoDoc::...::Metadata, and its superclass IsoDoc::Metadata in the isodoc gem.
 * The SCSS stylesheets treat fonts as variables. Those variables are set in `default_fonts()`, which generates variable assignments for SCSS. Stylesheets normally recognise three fonts: `$bodyfont` for body text, `$headerfont` for headers and captions (which may be the same font as `$bodyfont`), and `$monospacefont` for monospace text. Note that `default_fonts() takes the document script as a parameter, and permits different font choices for different document scripts. (The existing gems refer to `Latn`, Latin script, and `Hans`, Simplified Chinese script.)
 * Javascript scripts are populated in scripts.html; the scripts already in place in any gem you modify are in live use, and you should work out what they do before removing them. The AnchorJS script, for example, is used to generate navigable anchors in the document.
-* Additional scripts and fonts may be loaded in the document head through the `html_head()` method of  IsoDoc::...::Convert. The existing gems use the document head to load Jquery, the Table of Contents generation script, Google Fonts, and Font Awesome.
+* Additional scripts and fonts may be loaded in the document head through the `html_head()` method of  IsoDoc::...::HtmlConvert. The existing gems use the document head to load Jquery, the Table of Contents generation script, Google Fonts, and Font Awesome.
 * An HTML document is populated as follows:
-** HTML Head wrapper (in IsoDoc::Convert)
+** HTML Head wrapper (in IsoDoc::HtmlConvert)
 *** html_head() content
-*** `@htmlstylesheet` CSS stylesheet (generated from SCSS through the `generate_css()` method of Isodoc::Convert).
+*** `@htmlstylesheet` CSS stylesheet (generated from SCSS through the `generate_css()` method of Isodoc::HtmlConvert).
 ** HTML Body
 *** `@htmlcoverpage` HTML template (optional, corresponds to html_*_titlepage.html)
 *** `@htmlintropage` HTML template (optional, corresponds to html_*_intro.html)
 *** Document proper (converted from Standoc XML)
 *** `@scripts` Javascript Scripts (optional, corresponds to scripts.html)
-* The classes in the SCSS stylesheet correspond to static HTML content in the HTML templates, and dynamic HTML content in the IsoDoc::...::Convert class, and its superclasses IsoDoc::Convert and IsoDoc::Common in the isodoc gem.
+* The classes in the SCSS stylesheet correspond to static HTML content in the HTML templates, and dynamic HTML content in the IsoDoc::...::HtmlConvert class, and its superclasses IsoDoc::HtmlConvert and IsoDoc::Common in the isodoc gem.
 
 
 = How can I style the resulting Word output?
@@ -106,7 +106,7 @@ Styling of output is intended to be configurable. HTML stylesheets are in https:
 * Clone the asciidoctor-rsd gem: https://github.com/riboseinc/asciidoctor-rsd.
 * Edit the `word_rsd_titlepage.html` and `word_rsd_intro.html` pages to match your organisation's branding. With lots of iterations of saving Word documents as HTML, for trial and error.
 ** Leave the Liquid Template instructions alone (`{{`, `{%`) unless you know what you're doing with them: they are how the pages are populated with metadata.
-* Edit the `default_fonts()` method in your IsoDoc::...::Convert class, to match your desired fonts.
+* Edit the `default_fonts()` method in your IsoDoc::...::WordConvert class, to match your desired fonts.
 * Edit the `wordstyle.scss` and `rsd.scss` stylesheets to match your organisation's branding. With lots of iterations of saving Word documents as HTML, for trial and error.
 ====
 
@@ -125,8 +125,8 @@ The process for generating Word output is fairly similar to that for generating 
 * Document headers and footers are set in the header.html file. This is also an HTML template, which is populated with metadata attributes through Liquid Template. The structure of header.html is determined by Word, and elements of header.html need to be crossreferenced from the Word stylesheet. To inspect Word header.html files, save a Word document as HTML, and look inside the {document_name}.fld folder generated alongside the HTML output.
 * A Word HTML document is populated as follows:
 ** HTML Head wrapper (in IsoDoc::WordConvert)
-*** `@wordstylesheet` CSS stylesheet (generated from SCSS through the `generate_css()` method of Isodoc::Convert); corresponds to wordstyle.scss.
-*** `@standstylesheet` CSS stylesheet (generated from SCSS through the `generate_css()` method of Isodoc::Convert); intended to override any generic CSS in @wordstylesheet. Optional, corresponds to {name_of_standard}.scss.
+*** `@wordstylesheet` CSS stylesheet (generated from SCSS through the `generate_css()` method of Isodoc::WordConvert); corresponds to wordstyle.scss.
+*** `@standstylesheet` CSS stylesheet (generated from SCSS through the `generate_css()` method of Isodoc::WordConvert); intended to override any generic CSS in @wordstylesheet. Optional, corresponds to {name_of_standard}.scss.
 ** HTML Body
 *** `@wordcoverpage` HTML template (optional, corresponds to word_*_titlepage.html). Included in `<div class=WordSection1>`.
 *** `@htmlintropage` HTML template (optional, corresponds to word_*_intro.html). Included in `<div class=WordSection2>`. In the existing gems, WordSection2 is paginated with roman numerals. 
@@ -149,7 +149,7 @@ The localisation files are http://yaml.org[YAML] files stores in lib/isodoc/, na
 
 Localisation is mostly used for translation purposes, but they can also be used to customise the rendering of particular labels in English. For example, the default English label for a first-level supplementary section is "Annex", reflecting ISO practice; but in the Asciidoctor-Csd gem, this label is overruled in code to be "Appendix" instead.
 
-The YAML files are read into the IsoDoc classes through the i18n_init() method of IsoDoc::...::Convert and Isodoc::...::WordConvert. The localisation equivalents for the nominated language are read from the corresponding YAML file into the `@labels` hash. The base Isodoc instance of i18n_init() also assigns an instance variable for each label (e.g. `@annex_lbl` for English "Annex"). These instance variables are used to generate all automated text in the Isodoc classes.
+The YAML files are read into the IsoDoc classes through the i18n_init() method of IsoDoc::...::HtmlConvert and Isodoc::...::WordConvert. The localisation equivalents for the nominated language are read from the corresponding YAML file into the `@labels` hash. The base Isodoc instance of i18n_init() also assigns an instance variable for each label (e.g. `@annex_lbl` for English "Annex"). These instance variables are used to generate all automated text in the Isodoc classes.
 
 All current gems inherit their localisation files from the base isodoc gem. The local i18n_init() instance can overwrite individual labels in code (Asciidoctor-Csd), or they can read in a local additional YAML file for the same language (Asciidoctor-Gb). If you are implementing a completely new language, you will need to replace the base i18n_init() method rather than inheriting from it, to ensure that the local YAML files are read in.
 
@@ -160,7 +160,7 @@ The foregoing describes how to incorporate localisation into your gem on a perma
 [TIP]
 ====
 * Generate correct IsoDoc XML (make sure it validates!)
-* Create just the IsoDoc::...::Convert and/or IsoDoc::...::WordConvert classes to convert the IsoDoc XML into target formats.
+* Create just the IsoDoc::...::HtmlConvert and/or IsoDoc::...::WordConvert classes to convert the IsoDoc XML into target formats.
 * Initialise the IsoDoc class passing the necessary information about fonts
 and scripts; the existing gems all illustrate this kind of initialisation.
 * Create the target format using the method `.convert(filename, xml)`.
@@ -168,7 +168,7 @@ and scripts; the existing gems all illustrate this kind of initialisation.
 
 The Asciidoctor-to-XML and XML-to-Output classes are separate, so you can invoke just the latter without the former. Of course, you will need to make sure that the IsoDoc XML you are passing to the generators is valid.
 
-The IsoDoc::...::Convert and/or IsoDoc::...::WordConvert are initialised in the existing gems with a hash giving the fonts to be used in the document (to be injected in the document SCSS stylesheets), the script of the document (to be used to pick the right font, in case of default font settings), and the i18nyaml YAML file for localisation. All existing gems have defaults set for these values on the Asciidoctor side invoking the class, so all parameters are optional.
+The IsoDoc::...::HtmlConvert and/or IsoDoc::...::WordConvert are initialised in the existing gems with a hash giving the fonts to be used in the document (to be injected in the document SCSS stylesheets), the script of the document (to be used to pick the right font, in case of default font settings), and the i18nyaml YAML file for localisation. All existing gems have defaults set for these values on the Asciidoctor side invoking the class, so all parameters are optional.
 
 Once you have the classes set up, all you need to do is invoke the conversion of XML to the target format, with the method `.convert(filename, xml)`, where XML is the IsoDoc XML.
 
