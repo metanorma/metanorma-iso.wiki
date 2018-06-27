@@ -13,7 +13,7 @@ The Standoc specification is expressed in http://www.relaxng.org[RelaxNG schema 
 * https://github.com/riboseinc/metanorma-standoc[StanDoc]: organisation of sections for a generic standards document
 * Models specific to standards
 
-Because of the richness of the ISO standards model, most Standoc standards to date (including RSD) inherit from the ISO Standards model, which itself inherits from Standoc.
+Because of the richness of the ISO standards model, most Standoc standards to date (including the sample gem https://github.com/riboseinc/asciidoctor-metanorma_sample) inherit from the ISO Standards model, which itself inherits from Standoc.
 
 Specialisation of a model consists of:
 
@@ -33,7 +33,7 @@ To adapt the schema for your publication set,
 
 [TIP]
 ====
-* Clone the asciidoctor-rsd gem: https://github.com/riboseinc/asciidoctor-rsd.
+* Clone the asciidoctor-metanorma_sample gem: https://github.com/riboseinc/asciidoctor-metanorma_sample.
 * Change the namespace for RSD documents (`RSD_NAMESPACE = "https://open.ribose.com/standards/rsd"`) to a namespace specific to your organisation's document standard.
 * Change any references to `rsd` or `Rsd` in the gem to your organisation's document standard.
 * Change the styling of the document outputs (`.../lib/isodoc/XXX/html`).
@@ -41,7 +41,7 @@ To adapt the schema for your publication set,
 
 The tool chains currently available proceed in two steps: map an input markup language (currently Asciidoctor only) into Standoc XML, and map Standoc XML into various output formats (currently Word doc, HTML, PDF via HTML). These two steps are represented as two separate modules, which are included in the same gem; for RSD, they are `Asciidoctor::Rsd`, and `Isodoc::Rsd`. (In the case of Asciidoctor-ISO, almost all the content of `Isodoc::ISO` is in the isodoc gem, so the base classes of the two steps are in separate gems.) 
 
-Your adaptation of the toolchain will need to instantiate these two modules. The connection between the two steps is taken care of in the toolchain, and metanorma explicitly invokes the two steps, feeding the XML output of the first step as input into the second. The RSD gem outputs both Word and HTML; you can choose to output only Word (as is done in asciidoctor-m3d), or only HTML (as is done in asciidoctor-csand), and you can choose to generate PDF from HTML as well (as is done in asciidoctor-csd).
+Your adaptation of the toolchain will need to instantiate these two modules. The connection between the two steps is taken care of in the toolchain, and metanorma explicitly invokes the two steps, feeding the XML output of the first step as input into the second. The asciidoctor-metanorma_sample gem outputs both Word and HTML; you can choose to output only Word (as is done in asciidoctor-m3d), or only HTML (as is done in asciidoctor-csand), and you can choose to generate PDF from HTML as well (as is done in asciidoctor-csd).
 
 The modules involve classes which rely on inheritance from other classes; the current gems all use `Asciidoctor::ISO::Converter` and `Isodoc::{Metadata, HtmlConvert, WordConvert}` as their base classes. This allows the standards-specific classes to be quite succinct, as most of their behaviour is inherited from other classes; but it also means that you need to be familiar with the underlying gems, in order to do most customisation.
 
@@ -70,7 +70,7 @@ The `Isodoc::HtmlConvert` and `Isodoc::WordConvert` overlap substantially, as bo
 
 [TIP]
 ====
-* Clone the asciidoctor-rsd gem: https://github.com/riboseinc/asciidoctor-rsd.
+* Clone the asciidoctor-metanorma_sample gem: https://github.com/riboseinc/asciidoctor-metanorma_sample.
 * Edit the `html_rsd_titlepage.html` and `html_rsd_intro.html` pages to match your organisation's branding.
 ** Leave the Liquid Template instructions alone (`{{`, `{%`) unless you know what you're doing with them: they are how the pages are populated with metadata.
 * Edit the `default_fonts()` method in your `IsoDoc::...::HtmlConvert` class, to match your desired fonts.
@@ -102,7 +102,7 @@ Styling of output is intended to be configurable. HTML stylesheets are in https:
 ====
 * There is no quick way of doing this.
 * Everything you can do in Word, you can do in Word HTML. Save Word documents as Word HTML to see how.
-* Clone the asciidoctor-rsd gem: https://github.com/riboseinc/asciidoctor-rsd.
+* Clone the asciidoctor-metanorma_sample gem: https://github.com/riboseinc/asciidoctor-metanorma_sample.
 * Edit the `word_rsd_titlepage.html` and `word_rsd_intro.html` pages to match your organisation's branding. With lots of iterations of saving Word documents as HTML, for trial and error.
 ** Leave the Liquid Template instructions alone (`{{`, `{%`) unless you know what you're doing with them: they are how the pages are populated with metadata.
 * Edit the `default_fonts()` method in your `IsoDoc::...::WordConvert` class, to match your desired fonts.
@@ -168,4 +168,3 @@ The Asciidoctor-to-XML and XML-to-Output classes are separate, so you can invoke
 The `IsoDoc::...::HtmlConvert` and/or `IsoDoc::...::WordConvert` are initialised in the existing gems with a hash giving the fonts to be used in the document (to be injected in the document SCSS stylesheets), the script of the document (to be used to pick the right font, in case of default font settings), and the `i18nyaml` YAML file for localisation. All existing gems have defaults set for these values on the Asciidoctor side invoking the class, so all parameters are optional.
 
 Once you have the classes set up, all you need to do is invoke the conversion of XML to the target format, with the method `.convert(filename, xml)`, where XML is the IsoDoc XML.
-
