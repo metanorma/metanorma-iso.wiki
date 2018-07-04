@@ -45,6 +45,8 @@ IDREF "Annex-A" without matching ID @ 308:141
 
 Currently validation only processes English-language text for language-specific rules (e.g. requirements); French validation is planned.
 
+The gem also validates terms cited from the IEV against the online IEV Electropedia entries: if the preferred term does not match the form given in the IEV for that entry, it will issue a warning.
+
 == Document header
 
 The core metadata about the standard comes from the Asciidoc document header (the list of colon-delimited attributes at the start of the document), and the https://github.com/riboseinc/asciidoctor-iso#document-attributes[README documents what those fields should be]. Use the Rice document as a template, and be careful about sticking to the guidelines on populating them.
@@ -206,13 +208,15 @@ The requirement that the source of a term be given in a citation also applies wh
 [source,asciidoc]
 --
 [.source]
-<<ievtermbank,clause 103-01-02>>
+<<ievtermbank,clause="103-01-02">>
 ....
 
 [bibliography]
 * [[[ievtermbank,IEV]]], _IEV: Electropedia_
 // will be excluded from HTML and Word output. Will be replaced by a canonical reference in XML output.
 --
+
+Note that, for IEV entries to be validated, the IEV reference must be given as a Clause, and in quotes (otherwise the locality syntax would be interpreted as a range); so `<<ievtermbank,clause="103-01-02">>` for IEV 103-01-02.
 
 Asciidoc does not permit macros to be nested inside other macros; so the following markup, introducing a stem expression as an admitted term, is illegal. (The use of stem expressions as preferred terms is not a problem, because the macro appears as a header.)
 
