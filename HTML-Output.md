@@ -1,0 +1,1 @@
+In order to create CSS stylesheets for the HTML output of the Metanorma tool, it is necessary to understand the structure of the HTML it generates.
