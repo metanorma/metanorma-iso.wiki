@@ -24,11 +24,20 @@ The `body` of the HTML document is divided into the following parts:
 
 Within the body of the document, different blocks and inline spans of the Metanorma document model (https://github.com/riboseinc/metanorma-model-standoc[Standoc XML], https://github.com/riboseinc/basicdoc-models[BasicDoc XML]) are represented by different CSS classes, as follows:
 
-Terms and definitions:
+==== Sections
 
 Symbols and abbreviated terms:: `<div class="Symbols">` (contents are a definition list)
+Appendix title:: `<h1 class="Annex">`
+Appendix, Bibliography, Introduction:: `<div class="Section3">`
+Introduction title:: `<h1 class="IntroTitle">`
+Foreword title:: `<h1 class="ForewordTitle">`
+Deprecated term:: `<p class="DeprecatedTerms">`
+Alternative term:: `<p class="AltTerms">`
+Primary term:: `<p class="Terms">`
+Term header:: `<p class="TermNum">`
+Document title (in body):: `<p class="zzSTDTitle1">`
 
-Blocks:
+==== Blocks
 
 Note:: `<div class="Note">`
 Note label:: `<span class="note_label">`
@@ -45,11 +54,29 @@ Table footnote:: `<a class="TableFootnote">`
 Ordered list:: `<ol>`
 Unordered list:: `<ul>`
 Definition list:: `<dl>`
+Normative reference:: `<p class="NormRef">`
+Informative reference:: `<p class="Biblio">`
+Table:: `<table>`
+Table title:: `<p class="TableTitle">`
+Table head:: `<thead>`
+Table body:: `<tbody>`
+Table foot:: `<tfoot>`
 
-Inline:
+==== Inline
 
 Hyperlink:: `<a>`
 Cross-Reference:: `<a>`
 Stem expression:: `<span class="stem">`
+Small caps:: `<span style="font-variant:small-caps;">`
+Emphasis:: `<i>`
+Strong:: `<b>`
+Superscript:: `<sup>`
+Subscript:: `<sub>`
+Monospace:: `<tt>`
+Strikethrough:: `<s>`
+Line Break:: `<br>`
+Horizontal Rule:: `<hr>`
+Page Break:: `<br>` (realised as page break in Word HTML)
+
 
 == Word HTML
