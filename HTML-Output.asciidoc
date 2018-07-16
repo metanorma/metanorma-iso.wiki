@@ -50,7 +50,7 @@ Admonition:: `<div class="Admonition">`
 Formula:: `<div class="formula">`
 Blockquote:: `<div class="Quote">`
 Blockquote attribution:: `<p class="QuoteAttribution">`
-Table footnote:: `<a class="TableFootnote">`
+Footnote:: `<aside class="footnote">`
 Ordered list:: `<ol>`
 Unordered list:: `<ul>`
 Definition list:: `<dl>`
